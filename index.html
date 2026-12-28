@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aneek Mondal | Software Developer</title>
+<meta name="description" content="Aneek Mondal's personal developer portfolio, projects, skills and contact information.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080d18;
+  --card:#111d30;
+  --blue:#438cff;
+  --cyan:#39d9e9;
+  --purple:#9279ff;
+  --white:#f5f7ff;
+  --muted:#a1aec3;
+  --border:rgba(255,255,255,.1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,13,24,.92);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar{
+  height:75px;display:flex;
+  justify-content:space-between;align-items:center;
+}
+
+.logo{
+  font-family:"Space Grotesk";
+  font-size:27px;font-weight:700;color:var(--cyan);
+}
+
+.logo span{color:white}
+
+.nav-links{display:flex;gap:27px}
+.nav-links a{font-size:13px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+
+.menu{
+  display:none;background:none;border:0;
+  color:white;font-size:27px;cursor:pointer;
+}
+
+.hero{
+  min-height:670px;
+  display:flex;align-items:center;
+  position:relative;
+  background:
+  radial-gradient(circle at 80% 40%,#18346b55,transparent 38%),
+  radial-gradient(circle at 15% 85%,#432c8050,transparent 40%);
+}
+
+.hero-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center;padding:90px 0;
+}
+
+.status{
+  display:inline-block;padding:7px 13px;
+  border:1px solid var(--border);
+  border-radius:30px;color:#a8c9df;
+  font-size:12px;margin-bottom:25px;
+}
+
+.status i{
+  display:inline-block;width:8px;height:8px;
+  background:#35df93;border-radius:50%;margin-right:7px;
+}
+
+.eyebrow{
+  color:var(--cyan);font-size:13px;
+  letter-spacing:3px;font-weight:700;
+}
+
+h1{
+  font-family:"Space Grotesk";
+  font-size:clamp(45px,7vw,75px);
+  line-height:1.1;margin:15px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero h2{font-size:19px;font-weight:500;color:#c1cde1;margin-bottom:18px}
+.hero p{color:var(--muted);font-size:14px;max-width:570px}
+
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+
+.btn{
+  display:inline-block;padding:12px 21px;
+  border-radius:8px;font-size:13px;
+  font-weight:600;transition:.3s;
+}
+
+.primary{background:linear-gradient(110deg,#397eff,#7056ec)}
+.outline{border:1px solid var(--border)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #367cff35}
+
+.photo-wrap{
+  display:flex;justify-content:center;
+  position:relative;
+}
+
+.photo-frame{
+  width:min(100%,340px);
+  aspect-ratio:4/5;
+  border-radius:25px;
+  overflow:hidden;
+  border:2px solid #438cff80;
+  box-shadow:0 0 55px #327cff35;
+  position:relative;
+  background:#fff;
+}
+
+.photo-frame img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  display:block;
+}
+
+.photo-caption{
+  position:absolute;bottom:15px;left:15px;right:15px;
+  padding:13px;background:#081322dc;
+  backdrop-filter:blur(10px);border-radius:10px;
+}
+
+.photo-caption strong{display:block;font-size:15px}
+.photo-caption span{font-size:11px;color:#a8c7e8}
+
+section{padding:85px 0}
+
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small{color:var(--cyan);letter-spacing:3px;font-weight:700}
+.section-heading h2{
+  font-family:"Space Grotesk";
+  font-size:clamp(30px,5vw,42px);margin-top:8px;
+}
+.section-heading p{font-size:13px;color:var(--muted);margin-top:8px}
+
+.about-grid{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:35px;align-items:center;
+}
+
+.about-text h3{font-size:25px;margin-bottom:15px}
+.about-text p{font-size:14px;color:var(--muted);margin-bottom:14px}
+
+.info{
+  padding:25px;background:var(--card);
+  border:1px solid var(--border);border-radius:14px;
+}
+
+.info-row{
+  display:flex;justify-content:space-between;
+  gap:15px;padding:12px 0;
+  border-bottom:1px solid var(--border);font-size:12px;
+}
+.info-row:last-child{border:0}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{text-align:right}
+
+.skills-section{background:#0b1322}
+
+.skills{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+
+.skill{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:22px;text-align:center;
+  transition:.3s;
+}
+.skill:hover,.project:hover{transform:translateY(-6px);border-color:var(--blue)}
+.skill .emoji{font-size:29px}
+.skill h3{font-size:14px;margin-top:8px}
+.skill p{font-size:11px;color:var(--muted)}
+
+.projects{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
+}
+
+.project{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;transition:.3s;
+}
+
+.project-banner{
+  height:155px;display:flex;justify-content:center;
+  align-items:center;font-size:53px;
+  background:linear-gradient(135deg,#15335b,#24204c);
+}
+
+.project:nth-child(2) .project-banner{background:linear-gradient(135deg,#28224f,#143c51)}
+.project:nth-child(3) .project-banner{background:linear-gradient(135deg,#153b48,#20244d)}
+.project:nth-child(4) .project-banner{background:linear-gradient(135deg,#253b57,#30214d)}
+
+.project-body{padding:23px}
+.project-label{font-size:10px;letter-spacing:2px;color:var(--cyan)}
+.project h3{font-size:21px;margin:8px 0}
+.project p{font-size:13px;color:var(--muted);min-height:85px}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+.tag{
+  background:#243751;color:#c1dcff;
+  padding:5px 9px;border-radius:5px;font-size:10px;
+}
+
+.project-link{
+  display:inline-block;margin-top:8px;
+  color:var(--cyan);font-size:13px;font-weight:600;
+}
+.project-link:hover{color:white}
+
+.education{background:#0b1322}
+.edu-card{
+  max-width:750px;margin:auto;
+  background:var(--card);padding:28px;
+  border:1px solid var(--border);
+  border-left:3px solid var(--blue);border-radius:12px;
+}
+.edu-card h3{font-size:19px}
+.edu-card p{font-size:13px;color:var(--muted);margin-top:7px}
+
+.contact-card{
+  max-width:750px;margin:auto;text-align:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:45px 25px;
+}
+
+.contact-card p{
+  max-width:520px;margin:15px auto 25px;
+  font-size:13px;color:var(--muted);
+}
+
+.socials{
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:12px;margin-top:25px;
+}
+.socials a{
+  border:1px solid var(--border);
+  border-radius:7px;padding:10px 16px;font-size:12px;
+}
+.socials a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:25px;
+  color:var(--muted);font-size:12px;
+}
+
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:760px){
+  .menu{display:block}
+  .nav-links{
+    display:none;position:absolute;top:75px;left:0;
+    width:100%;background:#101a2b;
+    padding:25px;flex-direction:column;gap:18px;
+  }
+  .nav-links.active{display:flex}
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding:70px 0}
+  .hero p{margin:auto}
+  .buttons{justify-content:center}
+  .photo-wrap{grid-row:1}
+  .photo-frame{width:230px;aspect-ratio:4/5}
+  .about-grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .projects{grid-template-columns:1fr}
+  section{padding:65px 0}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container navbar">
+  <a href="#home" class="logo">A<span>M</span></a>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+  <div>
+    <div class="status"><i></i> Open to learning & collaboration</div>
+    <div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
+    <h1>
+      Hi, I'm<br>
+            <span class="gradient">Aneek Mondal</span></h1>
+    <h2>Computer Science Student<br>Aspiring Software Engineer</h2>
+    <p>
+      Passionate about programming, software development,
+      Artificial Intelligence and emerging technologies.
+      I enjoy transforming ideas into practical solutions
+      through creativity and continuous learning.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="profile.jpeg" alt="Aneek Mondal - Professional portrait">
+      <div class="photo-caption">
+        <strong>Aneek Mondal</strong>
+        <span>B.Tech CSE'29 | BPPIMT | Kolkata, India</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+  <div class="section-heading">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+    <p>My journey, interests and ambitions.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>Turning curiosity into <span class="gradient">innovation.</span></h3>
+      <p>
+        I am a B.Tech Computer Science and Engineering student at B.P. Poddar Institute
+        of Management and Technology, Kolkata.
+      </p>
+      <p>
+        I enjoy exploring Programming, Software Engineering,
+        Artificial Intelligence, Cybersecurity and Web Development.
+      </p>
+      <p>
+        I believe in continuous learning, teamwork and building
+        technology-driven solutions to real-world problems.
+      </p>
+    </div>
+
+    <div class="info">
+      <div class="info-row"><span>Name</span><span>Aneek Mondal</span></div>
+      <div class="info-row"><span>Education</span><span>B.Tech CSE</span></div>
+      <div class="info-row"><span>Institution</span><span>BPPIMT</span></div>
+      <div class="info-row"><span>Location</span><span>Kolkata, India</span></div>
+      <div class="info-row"><span>Interests</span><span>AI · Software · Cybersecurity</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="skills-section" id="skills">
+<div class="container">
+  <div class="section-heading">
+    <small>WHAT I WORK WITH</small>
+    <h2>Technical Skills</h2>
+    <p>Technologies and domains I explore.</p>
+  </div>
+
+  <div class="skills">
+    <div class="skill"><div class="emoji">🐍</div><h3>Python</h3><p>Programming</p></div>
+    <div class="skill"><div class="emoji">💻</div><h3>C Programming</h3><p>Programming</p></div>
+    <div class="skill"><div class="emoji">🌐</div><h3>HTML & CSS</h3><p>Web Development</p></div>
+    <div class="skill"><div class="emoji">⚛️</div><h3>React</h3><p>Frontend Development</p></div>
+    <div class="skill"><div class="emoji">🧠</div><h3>Artificial Intelligence</h3><p>Emerging Technology</p></div>
+    <div class="skill"><div class="emoji">🔐</div><h3>Cybersecurity</h3><p>Security Concepts</p></div>
+    <div class="skill"><div class="emoji">📊</div><h3>Data Science</h3><p>Data Analytics</p></div>
+    <div class="skill"><div class="emoji">🗃️</div><h3>Data Structures</h3><p>Problem Solving</p></div>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-heading">
+    <small>MY WORK</small>
+    <h2>Featured Projects</h2>
+    <p>Some of the projects I have worked on.</p>
+  </div>
+
+  <div class="projects">
+
+    <article class="project">
+      <div class="project-banner">🌱</div>
+      <div class="project-body">
+        <div class="project-label">01 / SMART AGRICULTURE</div>
+        <h3>AgroVisionX</h3>
+        <p>
+          A smart farming assistant platform designed to support
+          agricultural decision-making through technology
+          and intelligent farming solutions.
+        </p>
+        <div class="tags">
+          <span class="tag">AI</span>
+          <span class="tag">Smart Farming</span>
+          <span class="tag">Web Development</span>
+        </div>
+        <a class="project-link" href="https://github.com/sayanjana7363/smart-farming-assistant" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-banner">🛡️</div>
+      <div class="project-body">
+        <div class="project-label">02 / CYBERSECURITY · SIH</div>
+        <h3>Cyphora</h3>
+        <p>
+          Cybercrime Cash-Withdrawal Prediction System.
+          A predictive approach to identifying potential ATM
+          cash-out hotspots using machine learning and geospatial
+          risk analysis.
+        </p>
+        <div class="tags">
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Geospatial Analytics</span>
+          <span class="tag">SIH 2026</span>
+        </div>
+        <a class="project-link" href="https://github.com/Jugaad-exe12/Cybercrime-Cash-Withdrawal-Prediction-System" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-banner">💬</div>
+      <div class="project-body">
+        <div class="project-label">03 / WEB APPLICATION</div>
+        <h3>Real-Time Chat Application</h3>
+        <p>
+          A real-time chat application built using React
+          and Socket.IO, with reusable components and
+          a responsive communication interface.
+        </p>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Socket.IO</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <a class="project-link" href="https://github.com/gm506307-ui/react-socketio-chat-app-by-Aneek" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-banner">🔎</div>
+      <div class="project-body">
+        <div class="project-label">04 / API INTEGRATION</div>
+        <h3>GitHub Profile Finder</h3>
+        <p>
+          A web application that uses the GitHub API
+          to retrieve and display GitHub user profile
+          information.
+        </p>
+        <div class="tags">
+          <span class="tag">GitHub API</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Web Development</span>
+        </div>
+        <a class="project-link" href="https://github.com/gm506307-ui/github-profile-finder-by-Aneek" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section class="education" id="education">
+<div class="container">
+  <div class="section-heading">
+    <small>ACADEMIC JOURNEY</small>
+    <h2>Education</h2>
+  </div>
+  <div class="edu-card">
+    <div class="project-label">CURRENT EDUCATION</div>
+    <h3>B.P. Poddar Institute of Management and Technology</h3>
+    <p>Bachelor of Technology in Computer Science & Engineering</p>
+    <p>Kolkata, West Bengal, India</p>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="section-heading">
+    <small>LET'S CONNECT</small>
+    <h2>Get In Touch</h2>
+  </div>
+
+  <div class="contact-card">
+    <h2>Let's build something meaningful.</h2>
+    <p>
+      Interested in technology, collaboration and innovative ideas?
+      Feel free to connect with me.
+    </p>
+
+    <a href="mailto:gm506307@gmail.com" class="btn primary">✉ Send Me an Email</a>
+
+    <div class="socials">
+      <a href="https://github.com/gm506307-ui" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/aneek-mondal-20a5b7352" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Aneek Mondal · Designed & Built with passion.
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".section-heading,.about-text,.info,.skill,.project,.edu-card,.contact-card")
+.forEach(el=>{
+  el.classList.add("reveal");
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
