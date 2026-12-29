@@ -89,7 +89,7 @@ body {
 .nav {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: 0px;
 }
 
 .nav a,
