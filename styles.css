@@ -55,7 +55,7 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0px;
   text-decoration: none;
   color: var(--ink);
   font: 700 14px var(--mono);
